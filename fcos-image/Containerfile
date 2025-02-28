@@ -1,20 +1,19 @@
-FROM quay.io/fedora/fedora-coreos:stable
+FROM quay.io/fedora/fedora-bootc:41
 
-COPY autoupdate.service /etc/systemd/system/autoupdate.service
-COPY autoupdate.timer /etc/systemd/system/autoupdate.timer
 COPY var-mnt-media.mount /etc/systemd/system/var-mnt-media.mount
 
 COPY containers-homelab /home/admintom/.config/containers/systemd/containers-homelab/
 
-RUN rpm-ostree install \
+RUN dnf -y install \
       cockpit \
       cockpit-podman \
       cockpit-selinux \
       cockpit-networkmanager \
       cockpit-files \
       cockpit-ostree \
-      cockpit-pcp \
       cockpit-storaged \
-      btop
+      btop \
+      && \
+      dnf clean all
 
-RUN ostree container commit
+RUN bootc container lint

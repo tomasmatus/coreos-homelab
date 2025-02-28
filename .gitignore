@@ -1,2 +1,3 @@
 *.vim
 *secrets.yaml
+img-out/

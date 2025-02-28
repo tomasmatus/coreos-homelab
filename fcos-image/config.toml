@@ -1,0 +1,19 @@
+[[customizations.user]]
+name = "admintom"
+key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGc+xgFjSPHFQL9efNO+UuxksgXZ4k0lNXKHpFWoJOku tom@mayoi"
+groups = [ "wheel", "systemd-journal" ]
+shell = "/usr/bin/bash"
+uid = 1000
+
+[customizations.firewall.services]
+enabled = [
+    "ssh",
+    "http",
+    "https"
+]
+
+[customizations.services]
+enabled = [
+    "sshd",
+    "cockpit.socket"
+]
