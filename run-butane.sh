@@ -1,0 +1,12 @@
+#!/bin/bash
+
+BUTANE_PATH=butane
+FILENAME=fcos-kanbaru
+
+podman run --interactive --rm \
+  --security-opt label=disable \
+  --volume ${PWD}:/pwd --workdir /pwd \
+  quay.io/coreos/butane:release \
+  \
+  --files-dir ${BUTANE_PATH}/ --pretty \
+  --strict ${BUTANE_PATH}/${FILENAME}.yaml > ${BUTANE_PATH}/${FILENAME}.ign
