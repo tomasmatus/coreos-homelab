@@ -15,7 +15,7 @@ passwd:
     - name: ansible
       uid: 955
       ssh_authorized_keys:
-        - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGc+xgFjSPHFQL9efNO+UuxksgXZ4k0lNXKHpFWoJOku tom@mayoi
+        - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIydND8ZQmPTcAcvdyplsgUKd+PC31gK8p9uQDlGmSoI ansible-automation
       groups:
         - wheel
         - sudo
