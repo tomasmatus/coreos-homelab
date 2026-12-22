@@ -1,6 +1,6 @@
 {
   "ignition": {
-    "version": "3.4.0"
+    "version": "3.6.0"
   },
   "passwd": {
     "users": [
@@ -12,32 +12,23 @@
         ],
         "homeDir": "/home/admintom",
         "name": "admintom",
-        "passwordHash": "$y$j9T$AxnIXVJjKaTJz6nSk2xlE/$4HMYdc9lkbAK/DhO.oZm2nUaZ8j1uf.t5bCkX0o.aD1",
         "sshAuthorizedKeys": [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGc+xgFjSPHFQL9efNO+UuxksgXZ4k0lNXKHpFWoJOku tom@mayoi"
         ],
         "shell": "/bin/bash"
-      }
-    ]
-  },
-  "storage": {
-    "files": [
+      },
       {
-        "path": "/etc/hostname",
-        "contents": {
-          "compression": "",
-          "source": "data:,kanbaru.local"
-        },
-        "mode": 420
-      }
-    ]
-  },
-  "systemd": {
-    "units": [
-      {
-        "contents": "[Unit]\nDescription=Rebase to custom fcos image at the end of ignition installation\nConditionFirstBoot=true\nWants=network-online.target\nAfter=network-online.target\n\n[Install]\nWantedBy=default.target\n\n[Service]\nAfter=ignition-firstboot-complete.service\nType=oneshot\nExecStartPre=/usr/bin/systemctl disable zincati.service\nExecStart=/usr/bin/rpm-ostree rebase --bypass-driver ostree-unverified-registry:ghcr.io/tomasmatus/coreos-homelab:latest\nExecStart=/usr/bin/systemctl disable rebase.service\nExecStart=/usr/bin/systemctl reboot\n",
-        "enabled": true,
-        "name": "rebase.service"
+        "groups": [
+          "wheel",
+          "sudo",
+          "systemd-journal"
+        ],
+        "name": "ansible",
+        "sshAuthorizedKeys": [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGc+xgFjSPHFQL9efNO+UuxksgXZ4k0lNXKHpFWoJOku tom@mayoi"
+        ],
+        "shell": "/bin/bash",
+        "uid": 955
       }
     ]
   }
