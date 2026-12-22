@@ -1,7 +1,7 @@
 #!/bin/bash
 
-BUTANE_PATH=butane
-FILENAME=fcos-kanbaru
+BUTANE_PATH=$(git rev-parse --show-toplevel)/butane
+FILENAME=fcos-ignition
 
 podman run --interactive --rm \
   --security-opt label=disable \
