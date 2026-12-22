@@ -6,7 +6,7 @@ COPY var-mnt-media.mount /etc/systemd/system/var-mnt-media.mount
 
 COPY containers-homelab /home/admintom/.config/containers/systemd/containers-homelab/
 
-RUN rpm-ostree install \
+RUN dnf install -y \
       cockpit \
       cockpit-podman \
       cockpit-selinux \
@@ -16,5 +16,3 @@ RUN rpm-ostree install \
       cockpit-storaged \
       python3-pcp \
       btop
-
-RUN ostree container commit
