@@ -22,13 +22,6 @@ passwd:
         - systemd-journal
       shell: /bin/bash
 
-storage:
-  files:
-    - path: /etc/hostname
-      mode: 0644
-      contents:
-        inline: kanbaru.local
-
 systemd:
   units:
     - name: rebase.service
