@@ -1,6 +1,7 @@
+---
 name: check-ignition
 
-on:
+on:  # yamllint disable-line rule:truthy
   push:
     branches:
       - master
@@ -23,6 +24,8 @@ jobs:
       - name: Fail if ignition file changed
         run: |
           if ! git diff --exit-code -- butane/fcos-ignition.ign; then
-            echo "::error file=butane/fcos-ignition.ign::butane/fcos-ignition.ign is out of date. Run 'make ignition' locally and commit the result."
+            echo "::error file=butane/fcos-ignition.ign::" \
+              "butane/fcos-ignition.ign is out of date. " \
+              "Run 'make ignition' locally and commit the result."
             exit 1
           fi
