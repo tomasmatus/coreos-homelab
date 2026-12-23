@@ -21,3 +21,9 @@ passwd:
         - sudo
         - systemd-journal
       shell: /bin/bash
+
+systemd:
+  units:
+    - name: rebase.service
+      enabled: true
+      contents_local: rebase.service
