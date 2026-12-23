@@ -1,0 +1,28 @@
+name: check-ignition
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-ignition:
+    name: check-ignition
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Generate ignition file
+        run: make ignition
+
+      - name: Fail if ignition file changed
+        run: |
+          if ! git diff --exit-code -- butane/fcos-ignition.ign; then
+            echo "::error file=butane/fcos-ignition.ign::butane/fcos-ignition.ign is out of date. Run 'make ignition' locally and commit the result."
+            exit 1
+          fi
