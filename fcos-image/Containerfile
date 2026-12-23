@@ -1,8 +1,8 @@
 FROM quay.io/fedora/fedora-coreos:stable
 
-COPY autoupdate.service /etc/systemd/system/autoupdate.service
-COPY autoupdate.timer /etc/systemd/system/autoupdate.timer
-COPY var-mnt-media.mount /etc/systemd/system/var-mnt-media.mount
+COPY autoupdate.service /usr/lib/systemd/system/
+COPY autoupdate.timer /usr/lib/systemd/system/
+COPY var-mnt-media.mount /usr/lib/systemd/system/
 
 RUN dnf install -y \
       cockpit \
