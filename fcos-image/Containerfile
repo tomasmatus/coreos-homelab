@@ -13,4 +13,5 @@ RUN dnf install -y \
       cockpit-ostree \
       cockpit-storaged \
       python3-pcp \
+      vim \
       btop
