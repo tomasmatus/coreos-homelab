@@ -53,6 +53,6 @@ jobs:
           context: fcos-image
           file: fcos-image/Containerfile
           push: true
-          tags:
-            - ${{ env.IMAGE_NAME }}:${{ steps.generate-tags.outputs.BUILD_DATE }}
-            - ${{ env.IMAGE_NAME }}:latest
+          tags: |
+            ${{ env.IMAGE_NAME }}:${{ steps.generate-tags.outputs.BUILD_DATE }}
+            ${{ env.IMAGE_NAME }}:latest
